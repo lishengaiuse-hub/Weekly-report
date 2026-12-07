@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEA & India Manufacturing Watch | Week 50, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #ffffff; --surround: #e9eaec; --ink: #121212; --text: #2b2b2b; --muted: #6a6a6a;
+  --rule: #d9d9d9; --alert: #b1251b; --accent: #1e5568; --accent-soft: #eef4f6;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--surround); }
+body { margin: 0; color: var(--text); font: 17px/1.62 var(--serif); -webkit-text-size-adjust: 100%; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #b9b9b9; text-underline-offset: 2px; }
+a:hover { text-decoration-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.page { max-width: 1180px; margin: 32px auto; background: var(--paper); padding: 0 64px 56px; }
+
+/* nameplate and dateline */
+.nameplate { text-align: center; padding: 40px 0 18px; }
+.nameplate h1 { font: 800 62px/1 var(--serif); letter-spacing: -0.02em; margin: 0; color: var(--ink); }
+.nameplate .scope { font: 400 15px/1.5 var(--sans); color: var(--muted); margin: 14px auto 0; max-width: 72ch; }
+.dateline { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+             border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 8px 0;
+             font: 500 13px/1.4 var(--sans); color: var(--ink); }
+.dateline .cov { color: var(--accent); font-weight: 700; }
+
+/* top stories strip */
+.topstories { padding: 18px 0 22px; border-bottom: 1px solid var(--ink); }
+.topstories-label { font: 700 13px/1 var(--sans); color: var(--accent); margin: 0 0 14px; }
+.topstories ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.topstories li { padding: 0 20px; border-left: 1px solid var(--rule); font: 600 17.5px/1.3 var(--serif); color: var(--ink); }
+.topstories li:first-child { padding-left: 0; border-left: 0; }
+.editors-note { font: italic 15px/1.55 var(--serif); color: var(--muted); margin: 14px 0 0; max-width: 80ch; }
+
+/* section fronts */
+.desk { margin-top: 54px; }
+.desk-head { border-top: 3px solid var(--accent); padding-top: 0; margin-bottom: 4px;
+              display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.desk-head h2 { font: 700 15px/1 var(--sans); color: #fff; background: var(--accent); margin: 0;
+                 padding: 9px 14px 8px; }
+.desk-dek { font: 400 13.5px/1.4 var(--sans); color: var(--muted); margin: 0; }
+.desk-sub { font: 700 21px/1.25 var(--serif); color: var(--ink); margin: 30px 0 0; padding-bottom: 8px;
+             border-bottom: 1px solid var(--ink); }
+
+/* story grid: two columns, vertical rule, lead spans both */
+.desk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.story { padding: 22px 30px 24px 0; border-top: 1px solid var(--rule); }
+.desk-grid > .story:nth-child(even of :not(.lead)) { padding: 22px 0 24px 30px; border-left: 1px solid var(--rule); }
+.story.lead { grid-column: 1 / -1; padding: 24px 0 28px; display: grid;
+               grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); column-gap: 36px; }
+.story.lead > * { grid-column: 1 / -1; }
+.story.solo { grid-column: 1 / -1; padding: 22px 0 24px !important; border-left: 0 !important; display: grid;
+               grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); column-gap: 36px; }
+.story.solo > * { grid-column: 1; }
+.story.solo:not(:has(.impact, .s-impact, .p-alert)) { display: block; }
+.story.solo:not(:has(.impact, .s-impact, .p-alert)) > p { columns: 2; column-gap: 40px; column-rule: 1px solid var(--rule); max-width: none; }
+.story.solo > .card-header, .story.solo > .btag { grid-column: 1 / -1; }
+.story.solo > .impact, .story.solo > .s-impact, .story.solo > .p-alert { grid-column: 2; grid-row: 2 / span 4;
+               align-self: start; margin-top: 4px; }
+.story.lead h3 { font-size: 38px; line-height: 1.1; letter-spacing: -0.015em; max-width: 24ch; margin-bottom: 14px; }
+.story.lead > p { grid-column: 1; font-size: 18px; }
+.story.lead > .impact { grid-column: 2; grid-row: 3 / span 3; align-self: start; margin-top: 0; }
+.story.lead > .src { grid-column: 1; }
+.card-header { display: block; }
+.btag { display: block; background: none !important; color: var(--accent) !important; padding: 0;
+         border-radius: 0; font: 700 13px/1.2 var(--sans); margin: 0 0 9px; text-transform: none; letter-spacing: 0; }
+.story.lead .btag::after { content: "  |  Lead story"; color: var(--muted); font-weight: 500; white-space: pre; }
+.story h3, .story h4 { font: 700 24px/1.2 var(--serif); color: var(--ink); margin: 0 0 10px; letter-spacing: -0.005em;
+                       text-wrap: balance; }
+.story p { margin: 0 0 12px; }
+.s-meta, .g-link { font: 600 12.5px/1.45 var(--sans); color: var(--accent); margin: 0 0 9px; }
+.p-status { font: 600 12.5px/1.45 var(--sans); color: var(--muted); margin: 0 0 9px; }
+
+/* analysis box */
+.impact, .s-impact { margin: 14px 0 12px; padding: 13px 16px; background: var(--accent-soft); border: 0;
+                      border-top: 2px solid var(--accent); }
+.impact-label { display: block; font: 700 12.5px/1.2 var(--sans); color: var(--accent); margin: 0 0 5px;
+                 text-transform: none; letter-spacing: 0; }
+.impact p, .s-impact p { font: italic 400 16px/1.55 var(--serif); margin: 0; color: var(--ink); }
+.p-alert { margin: 12px 0; padding: 10px 14px; background: #fbefee; color: var(--alert); border-top: 2px solid var(--alert);
+            font: 500 14px/1.5 var(--sans); }
+
+/* credit lines */
+.src, .g-src, .s-src, .supplier-basis { font: 400 12.5px/1.5 var(--sans); color: var(--muted); margin: 8px 0 0; }
+.no-news { font: italic 16px/1.5 var(--serif); color: var(--muted); margin: 16px 0 0; }
+
+/* long-form features (CE deep dive): full width, bullet facts in two columns */
+.desk-features .story { padding: 26px 0 28px; border-left: 0; }
+.story.feature h4 { font-size: 29px; line-height: 1.15; max-width: 32ch; margin-bottom: 12px; }
+.story.feature > p { max-width: 76ch; }
+.story.feature ul { columns: 2; column-gap: 40px; column-rule: 1px solid var(--rule); margin: 8px 0 14px; padding-left: 18px; }
+.story.feature li { margin: 0 0 9px; break-inside: avoid; }
+.supplier-box { margin: 18px 0 12px; padding: 16px 20px; background: #f6f6f6; border-left: 4px solid var(--accent); }
+.supplier-label { font: 700 13px/1.2 var(--sans); color: var(--accent); margin: 0 0 8px; text-transform: none; letter-spacing: 0; }
+.supplier-box p { font: 400 15.5px/1.6 var(--serif); margin: 0 0 8px; }
+
+/* tables */
+.desk-table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font: 400 14px/1.45 var(--sans); }
+th { text-align: left; font-weight: 700; color: var(--ink); background: none !important; border-bottom: 2px solid var(--ink);
+      padding: 8px 14px 8px 0; text-transform: none; letter-spacing: 0; font-size: 13px; }
+td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; background: none !important; color: var(--text); }
+.desk-index table { font-size: 12.5px; }
+
+/* colophon */
+.colophon { margin-top: 56px; border-top: 4px solid var(--ink); padding-top: 12px; display: flex; gap: 32px;
+             justify-content: space-between; flex-wrap: wrap; font: 400 12.5px/1.55 var(--sans); color: var(--muted); }
+.colophon p { margin: 0; max-width: 62ch; }
+
+@media (max-width: 880px) {
+  .page { margin: 0; padding: 0 20px 36px; }
+  .nameplate h1 { font-size: 40px; }
+  .topstories ol { grid-template-columns: 1fr 1fr; row-gap: 16px; }
+  .topstories li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .desk-grid { display: block; }
+  .story, .desk-grid > .story:nth-child(even of :not(.lead)) { padding: 20px 0; border-left: 0; }
+  .story.lead, .story.solo { display: block; }
+  .story.lead h3 { font-size: 29px; }
+  .story.feature ul { columns: 1; }
+}
+@media (max-width: 520px) {
+  .topstories ol { grid-template-columns: 1fr; }
+  .topstories li { padding-left: 0; border-left: 0; }
+}
+@media print {
+  html, body { background: #fff; }
+  .page { margin: 0; max-width: none; padding: 0; }
+  .story { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="nameplate">
+  <h1>SEA & India Manufacturing Watch</h1>
+  <p class="scope">Factory investment, supply chain, OEM/EMS and policy in Singapore, Malaysia, Indonesia, Thailand, Vietnam and India</p>
+</header>
+<div class="dateline">
+  <span>Week 50, 2026</span>
+  <span class="cov">Coverage: 1 Dec – 7 Dec 2026</span>
+  <span>Monday, 7 December 2026</span>
+</div>
+<main>
+<section class="topstories"><h2 class="topstories-label">Top stories</h2><ol><li>LG commits $7.2bn to Vietnam, adding OLED modules, EV parts and AI automation lines.</li><li>Samsung approved for $3bn second smartphone plant in Thai Nguyen, Vietnam.</li><li>LG Sri City plant starts AC production in December, doubling India capacity.</li><li>Jabil opens Pune factory, taking India footprint to 1.2 million sq ft.</li></ol></section>
+<section class="desk"><header class="desk-head"><h2>Global industry shifts</h2></header><div class="desk-grid"><article class="story">
+<h4>LG opens the door to Thailand and Indonesia frameworks</h4>
+<p>Following the Vietnam signing, LG chief executive Cho Joo-wan said the group is open to similar strategic investment frameworks with other ASEAN governments, naming Thailand and Indonesia as candidates subject to regulatory terms.</p>
+<div class="g-link">Downstream SEA impact: a second wave of LG appliance and component capacity could land in Thailand or Indonesia, competing with the Chonburi and Karawang clusters now being built by Chinese appliance brands.</div>
+<div class="g-src">Dec 2026, <a href="https://newskalinova.com/lg-electronics-vietnam-manufacturing-72-billion-strategic-partnership-2026">Newskalinova</a></div>
+</article><article class="story">
+<h4>Chinese appliance majors consolidate a Thailand "iron triangle"</h4>
+<p>Haier, Midea and Hisense are expanding capacity in Thailand at pace, with Haier opening Southeast Asia's largest air conditioner plant and Hisense breaking ground on refrigeration and laundry lines in Chonburi. Midea continues investment through its Rayong commercial AC site.</p>
+<div class="g-link">Downstream SEA impact: Thailand is absorbing the appliance assembly volume that would previously have been sourced from China, shifting component demand for compressors, motors and controls into Thai industrial estates.</div>
+<div class="g-src">Dec 2026, <a href="https://www.cxchae.com/En/jdz-article-d.html?cid=12&amp;id=4121">China (Ningbo) International Home Appliances Expo</a></div>
+</article></div></section>
+<section class="desk"><header class="desk-head"><h2>Core component supply chain update</h2></header><div class="desk-grid"><article class="story">
+<h4>Meiko lifts Vietnam PCB budgets to $800m at Hoa Binh</h4>
+<p>Meiko is adding $450m to its Hoa Binh factory in Phu Tho province, taking total investment to $800m. Phase two raises annual output from 180,000 to 261,000 sq m, with a ceiling of 504,000 sq m at full build. The company has also raised budgets across its four Vietnamese plants, including Vietnam No. 4.</p>
+<div class="s-meta">Phu Tho, Vietnam, Expansion, phased ramp</div>
+<div class="s-impact"><p>Japanese-owned PCB capacity in Vietnam is scaling toward high-layer-count work, giving regional EMS buyers a non-Chinese source for advanced boards without moving to Taiwan or Korea.</p></div>
+<div class="s-src">Dec 2026, <a href="https://www.mpbxchange.com/research/asia-pcb-makers-update-december-2026">MPBxChange</a></div>
+</article><article class="story">
+<h4>Kinwong advances Thai base as A2 building completes</h4>
+<p>Kinwong's Thai site in the Golden Pond Industrial Park at Kabin Buri, Prachinburi, covers 97,292 sq m across two phases. The A2 building main structure is complete, with completion targeted for the second half of 2026 as the company continues capacity expansion work.</p>
+<div class="s-meta">Prachinburi, Thailand, Under construction</div>
+<div class="s-impact"><p>Prachinburi is emerging as a second Thai PCB cluster alongside Rayong and Ayutthaya, widening the supplier base for buyers who need Thai-origin boards for US-bound programmes.</p></div>
+<div class="s-src">Dec 2026, <a href="https://www.kinwong.com/en">Kinwong</a></div>
+</article><article class="story">
+<h4>Doosan puts KRW 180bn into a Thai CCL plant for AI servers</h4>
+<p>Doosan Corporation will build a copper clad laminate plant at Thailand's Araya Industrial Estate, targeting mass production in the second half of 2028. The site will specialise in high-performance CCL grades for AI infrastructure and high-speed networking, positioned next to migrating Taiwanese PCB customers.</p>
+<div class="s-meta">Araya Industrial Estate, Thailand, Announced, 2028 target</div>
+<div class="s-impact"><p>Upstream laminate localisation inside Thailand shortens the lead time for Thai PCB fabs and reduces dependence on CCL shipped from China and Taiwan.</p></div>
+<div class="s-src">Dec 2026, <a href="https://www.thelec.net/news/articleView.html?idxno=10345">The Elec</a></div>
+</article><article class="story">
+<h4>Shanjin expands Vietnam polarizer footprint on Samsung Display demand</h4>
+<p>Shanjin Optoelectronics is planning a significant Vietnam expansion as part of a programme to invest up to RMB 6bn ($847m) in high-end polarizers. The company already ships polarizer film from China to Samsung Display Vietnam, following its 2023 acquisition of LG Chem's polarizer business and assets in China, Korea and Vietnam.</p>
+<div class="s-meta">Vietnam, Planned expansion</div>
+<div class="s-impact"><p>Polarizer supply into Samsung Display Vietnam is still China-fed; localising it would remove a cross-border dependency in the northern Vietnam display module chain.</p></div>
+<div class="s-src">Dec 2026, <a href="https://displaydaily.com/shanjin-optoelectronics-investing-847m-in-high-end-polarizers">Display Daily</a></div>
+</article><article class="story">
+<h4>EVE Energy completes Malaysia phase two cell plant</h4>
+<p>EVE Energy has completed the second phase of construction at its Malaysian battery manufacturing plant, with annual capacity of 684 million lithium-ion cells. The company says the phase two build strengthens the base for further production expansion and integration with the local industrial ecosystem.</p>
+<div class="s-meta">Malaysia, Phase two complete</div>
+<div class="s-impact"><p>Malaysia now has meaningful cylindrical and consumer cell capacity onshore, which matters for power tool, two-wheeler and energy storage assembly in the region.</p></div>
+<div class="s-src">Dec 2026, <a href="https://finance.yahoo.com/news/eve-energy-completes-battery-plant-115540027.html">Yahoo Finance</a></div>
+</article><article class="story">
+<h4>Samsung SDI retools Seremban for AI server cells</h4>
+<p>Samsung SDI is modifying production tooling at its Seremban Plant 2 in Malaysia to produce 21700-format cylindrical LFP cells, installing dedicated cathode electrode lines while reusing existing infrastructure. Output for AI server battery applications is planned for the second quarter of 2027.</p>
+<div class="s-meta">Seremban, Malaysia, Tooling modification</div>
+<div class="s-impact"><p>Malaysia is being converted from a general cylindrical battery site into an AI data centre backup power supplier, tightening cell allocation for non-server buyers.</p></div>
+<div class="s-src">Dec 2026, <a href="https://eastasiabrief.com/batteries-ev/samsung-sdi-lg-energy-plan-ai-server-battery-output-1789">East Asia Brief</a></div>
+</article><article class="story">
+<h4>Taiyo Yuden builds new MLCC plant in Sarawak</h4>
+<p>Taiyo Yuden (Sarawak) Sdn Bhd will construct a new MLCC plant in Kuching, Sarawak, as part of the group's mid-term growth strategy. The build responds to AI-driven demand growth, with high-end MLCC grades seeing price increases of 10–30% and further adjustments through 2026.</p>
+<div class="s-meta">Kuching, Sarawak, Malaysia, Announced</div>
+<div class="s-impact"><p>East Malaysia is becoming a passive component base; buyers should plan qualification of Sarawak-origin MLCCs ahead of the 2027 allocation cycle.</p></div>
+<div class="s-src">Dec 2026, <a href="https://www.semimedia.cc/10810.html">SemiMedia</a></div>
+</article></div></section>
+<section class="desk"><header class="desk-head"><h2>Policy focus</h2></header><div class="desk-grid"><article class="story">
+<h4>Vietnam approves Samsung's $3bn second smartphone plant</h4>
+<p>The Vietnamese government has approved Samsung Electronics to invest $3bn in a second smartphone manufacturing centre in Thai Nguyen province, lifting the group's total smartphone investment in Vietnam to $5bn.</p>
+<div class="p-status">Status: Approved</div>
+<div class="p-alert">Watch for land allocation and construction timelines in Thai Nguyen, plus knock-on demand for local enclosure, display and camera module suppliers.</div>
+</article><article class="story">
+<h4>Andhra Pradesh clears EPACK Durable's ₹1,084 crore expansion</h4>
+<p>EPACK Durable has secured approval for a proposed ₹1,084.31 crore investment to expand electronics and consumer durables manufacturing in Sri City under Andhra Pradesh's Electronics Manufacturing Policy 4.0, covering room air conditioners, AC components, washing machines, televisions and small domestic appliances, with around 1,600 jobs.</p>
+<div class="p-status">Status: Approved under state policy</div>
+</article></div><div class="desk-table"><table class="ptable">
+<thead><tr><th>Market</th><th>Policy</th><th>CE Impact</th><th>Effective Date</th></tr></thead>
+<tbody>
+<tr><td>Vietnam</td><td>Samsung $3bn smartphone plant approval, Thai Nguyen</td><td>Expands northern Vietnam handset assembly base</td><td>Dec 2026</td></tr>
+<tr><td>India</td><td>Andhra Pradesh Electronics Manufacturing Policy 4.0</td><td>₹1,084 crore Sri City appliance and AC expansion</td><td>Dec 2026</td></tr>
+</tbody>
+</table></div></section>
+<section class="desk"><header class="desk-head"><h2>Malaysia</h2><p class="desk-dek">Manufacturing, OEM/EMS, Market data, Policy</p></header><div class="desk-grid"><article class="story lead">
+<div class="card-header"><span class="btag b-inari">Inari</span><h3>Inari Amertron adds 50% floor space at Clark Field plant</h3></div>
+<p>Inari Amertron is expanding its Philippine manufacturing plant with an RM18.71 million investment, adding 90,000 sq ft to take total floor space to 270,000 sq ft, a 50% capacity increase. The expansion is expected to add 1,000 employees to the group's 2,500 Philippine staff and 5,500 group-wide.</p>
+<p>The new space will be used for automotive, radio frequency and fibre optics components. Inari is also set to join the expanded FTSE Bursa Malaysia KLCI on 21 December 2026, raising its index visibility among regional EMS names.</p>
+<div class="impact"><div class="impact-label">Strategic Read</div><p>Inari is spreading RF and photonics volume outside Penang while keeping Malaysian listing exposure — a hedge against both Penang capacity constraints and customer concentration risk.</p></div>
+<div class="src">Dec 2026, <a href="https://theedgemalaysia.com/article/inari-amertron-begins-rm1871m-capacity-expansion-philippine-plant">The Edge Malaysia</a></div>
+</article></div></section>
+<section class="desk"><header class="desk-head"><h2>Indonesia</h2><p class="desk-dek">TKDN, Manufacturing</p></header><div class="desk-grid"><article class="story">
+<div class="card-header"><span class="btag b-pegatron">Pegatron</span><h3>Pegatron Batam smart factory runs at 2.5 million units monthly</h3></div>
+<p>Pegatron has inaugurated its most advanced Southeast Asian facility on Batam, Indonesia, with monthly output capacity of 2.5 million units. The plant produces networking and consumer product equipment, with roughly 80% of output being customer premises equipment.</p>
+<p>The site integrates AI, advanced automation and standalone 5G connectivity, and forms part of Pegatron's diversification away from China amid rising operating costs and US-China trade tension.</p>
+<div class="impact"><div class="impact-label">Sourcing Implication</div><p>Batam's CPE capacity gives networking brands a tariff-exposed-China alternative with short sea freight to Singapore; qualification of Batam-origin CPE should be on 2027 sourcing plans.</p></div>
+<div class="src">Dec 2026, <a href="https://www.mobileworldlive.com/5g/pegatron-taps-sa-5g-to-automate-indonesia-factory">Mobile World Live</a></div>
+</article><article class="story">
+<div class="card-header"><span class="btag b-panasonic">Daikin</span><h3>Daikin builds $210m energy-efficient AC plant in Cikarang</h3></div>
+<p>Daikin is constructing an energy-efficient air conditioner factory in Cikarang, Indonesia, with total investment of $210m (around IDR 3.3 trillion) and annual capacity of 1.5 million units. The build sits inside a wider $711m Southeast Asia and India programme over four years covering core parts and smaller AC units.</p>
+<p>The Indonesian plant is designed to serve domestic demand under local content expectations while feeding Daikin's regional parts network.</p>
+<div class="impact"><div class="impact-label">Strategic Read</div><p>Local AC assembly at 1.5 million units a year will pull compressor, motor and heat exchanger demand into West Java, competing directly with the Thai and Indian compressor clusters.</p></div>
+<div class="src">Dec 2026, <a href="https://asia.nikkei.com/business/electronics/daikin-pours-710m-into-boosting-output-in-india-southeast-asia">Nikkei Asia</a></div>
+</article></div></section>
+<section class="desk"><header class="desk-head"><h2>Thailand</h2><p class="desk-dek">Manufacturing, Supply chain</p></header><div class="desk-grid"><article class="story lead">
+<div class="card-header"><span class="btag b-haier">Haier</span><h3>Haier opens Southeast Asia's largest air conditioner plant in Chonburi</h3></div>
+<p>Haier has opened the largest air conditioner factory in Southeast Asia in Chonburi province, with initial capacity of 6 million units per year and headroom for further expansion. The plant anchors Haier's Thai manufacturing base alongside its existing appliance lines.</p>
+<p>The opening is part of a broader wave of Chinese appliance investment into Thailand, where Haier, Midea and Hisense are building out capacity to diversify exposure to trade measures on China-origin goods.</p>
+<div class="impact"><div class="impact-label">Sourcing Implication</div><p>Six million units of Thai AC capacity materially changes regional compressor and motor allocation; buyers should re-benchmark Thai versus Chinese landed costs for 2027 programmes.</p></div>
+<div class="src">Dec 2026, <a href="https://en.moneyandbanking.co.th/2025/200661">Money &amp; Banking Magazine</a></div>
+</article><article class="story lead">
+<div class="card-header"><span class="btag b-hisense">Hisense</span><h3>Hisense breaks ground on Chonburi refrigeration and laundry plant</h3></div>
+<p>Hisense has held a groundbreaking ceremony for a new refrigerator and washing machine factory in Chonburi, joining Haier in the province's appliance cluster. The two companies together account for roughly 1.5 billion baht of new factory investment.</p>
+<p>The build-out reflects a strategic shift by Chinese manufacturers to diversify production bases in Southeast Asia amid trade tensions, with Thailand positioned as the primary white goods hub.</p>
+<div class="impact"><div class="impact-label">Strategic Read</div><p>Chonburi is consolidating into a full white goods cluster; component suppliers for foam, sheet metal and controls should plan local inventory rather than import from China.</p></div>
+<div class="src">Dec 2026, <a href="https://www.itiger.com/news/1152085719">Tiger Brokers</a></div>
+</article><article class="story solo">
+<div class="card-header"><span class="btag b-tcl">TCL</span><h3>TCL Smart Home enters trial production at 1.4 million unit Thai refrigerator base</h3></div>
+<p>TCL Smart Home has started trial production at its new Thailand refrigerator factory, designed for 1.4 million units of annual capacity. Phase one, a freezer line of 300,000 units, began production in early 2026 and has largely reached full output; phase two, the refrigerator line, completed construction and entered trial production in September 2026.</p>
+<p>The Chonburi project runs through subsidiary Guangdong Homa Refrigerator with a total investment budget of up to RMB 680 million.</p>
+<div class="impact"><div class="impact-label">Sourcing Implication</div><p>Thai-origin refrigeration capacity at this scale gives buyers a non-China option for US-bound white goods; qualification of the phase two line should start now.</p></div>
+<div class="src">Dec 2026, <a href="https://www.remio.ai/post/tcl-thailand-refrigerator-factory-starts-trial-production-with-1-4-million-units">Remio</a></div>
+</article></div></section>
+<section class="desk"><header class="desk-head"><h2>Vietnam</h2><p class="desk-dek">Manufacturing & supply chain, OEM/EMS</p></header><div class="desk-grid"><article class="story lead">
+<div class="card-header"><span class="btag b-policy">LG</span><h3>LG triples Vietnam investment to $7.2bn across Hai Phong campus</h3></div>
+<p>LG Electronics plans to triple its Vietnam investment to $7.2bn, expanding its Hai Phong campus and adding production lines for premium home appliances, OLED display modules, electric vehicle component subsystems and AI-related industrial automation equipment.</p>
+<p>Cho Joo-wan said after the signing that LG is open to similar strategic frameworks with other ASEAN governments, particularly Thailand and Indonesia, depending on regulatory terms.</p>
+<div class="impact"><div class="impact-label">Strategic Read</div><p>OLED module lines in Hai Phong would put display module assembly next to Samsung's handset base — a meaningful shift for regional display component logistics.</p></div>
+<div class="src">Dec 2026, <a href="https://newskalinova.com/lg-electronics-vietnam-manufacturing-72-billion-strategic-partnership-2026">Newskalinova</a></div>
+</article><article class="story">
+<div class="card-header"><span class="btag b-panasonic">Panasonic</span><h3>Panasonic shifts appliance production from Thailand to Vietnam</h3></div>
+<p>Panasonic is moving appliance production from Thailand to Vietnam, consolidating into a larger facility outside Hanoi. The Vietnam plant is expected to become Panasonic's largest manufacturing hub for refrigerators and washing machines in Southeast Asia.</p>
+<p>The relocation concentrates Panasonic's white goods assembly in northern Vietnam, close to its existing component and device operations.</p>
+<div class="impact"><div class="impact-label">Brand Watch</div><p>Thai-based suppliers to Panasonic's appliance lines face volume loss; Vietnamese moulding, stamping and compressor vendors gain a new anchor customer.</p></div>
+<div class="src">Dec 2026, <a href="https://hanoitimes.vn/panasonic-to-move-appliance-production-from-thailand-to-vietnam.578941.html">Hanoi Times</a></div>
+</article><article class="story">
+<div class="card-header"><span class="btag b-luxshare">Luxshare</span><h3>Luxshare-ICT Vietnam readies 29.1 hectare Quang Chau expansion</h3></div>
+<p>Luxshare-ICT Vietnam plans to put its expanded project into operation by July 2026, spanning 29.1 hectares in the Quang Chau industrial park. The expansion adds to the group's northern Vietnam assembly footprint serving Apple programmes.</p>
+<p>Goertek separately is establishing a $280m subsidiary in Bac Ninh province to produce consumer electronics including AirPods, smartwatches and VR/AR devices.</p>
+<div class="impact"><div class="impact-label">Sourcing Implication</div><p>Bac Giang and Bac Ninh are now dense enough that second-tier component suppliers can justify local plants rather than shipping from Shenzhen.</p></div>
+<div class="src">Dec 2026, <a href="https://vir.com.vn/apple-suppliers-reinforce-footprint-with-vietnam-plans-116177.html">Vietnam Investment Review</a></div>
+</article><article class="story">
+<div class="card-header"><span class="btag b-ems">Foxconn</span><h3>Foxconn adds $80m chip-adjacent line in Vietnam, operational by December</h3></div>
+<p>Foxconn is investing $80m to expand operations in a northern Vietnam province, with the project trialling from June 2026 and expected to be fully operational by December 2026. The company says it will use advanced closed-loop technology already implemented at its other plants.</p>
+<p>Foxconn has invested over $3.2bn in Vietnam since 2007, with recent projects including a $246m Quang Ninh facility and a $383m Bac Ninh factory.</p>
+<div class="impact"><div class="impact-label">Strategic Read</div><p>Foxconn's Vietnamese build-out is broadening beyond handset assembly into component-adjacent work, deepening the local supplier ecosystem.</p></div>
+<div class="src">Dec 2026, <a href="https://vietnamnet.vn/en/foxconn-to-invest-80-million-usd-in-chip-manufacturing-expansion-in-vietnam-2338799.html">VietnamNet</a></div>
+</article></div></section>
+<section class="desk"><header class="desk-head"><h2>India</h2><p class="desk-dek">Manufacturing, PLI & policy, Supply chain, OEM/EMS</p></header><div class="desk-grid"><article class="story lead">
+<div class="card-header"><span class="btag b-policy">LG</span><h3>LG Sri City plant begins AC production in December, doubling India capacity</h3></div>
+<p>LG Electronics will start production at its ₹5,000 crore ($600m) Sri City facility in December 2026, with air conditioners first, followed by AC compressors, refrigerators and washing machines. The 247-acre plant is LG's third in India after Greater Noida and Pune and is expected to nearly double LG India's current 14.5 million unit capacity, creating around 1,495 direct jobs.</p>
+<p>The site is roughly twice the size of LG's existing plant and targets southern India, which accounts for around 38% of its business. The project is targeted for completion by FY30.</p>
+<div class="impact"><div class="impact-label">Sourcing Implication</div><p>Compressor production at Sri City is the key line to watch — local compressor supply would reduce Indian AC makers' dependence on Thai and Chinese imports.</p></div>
+<div class="src">Dec 2026, <a href="https://www.fortuneindia.com/business-news/lg-electronics-5000-crore-sri-city-plant-to-begin-production-by-dec-2026/160512">Fortune India</a></div>
+</article><article class="story lead">
+<div class="card-header"><span class="btag b-jabil">Jabil</span><h3>Jabil opens Pune factory, takes India footprint to 1.2 million sq ft</h3></div>
+<p>Jabil has opened a new manufacturing facility in Pune, Maharashtra, expanding its India manufacturing capacity to 1.2 million sq ft and increasing its workforce to almost 11,000 employees. The opening coincides with a Memorandum of Understanding signed with the Maharashtra government.</p>
+<p>The expansion reinforces Jabil's commitment to India as a manufacturing base for its global customers across multiple end markets.</p>
+<div class="impact"><div class="impact-label">Strategic Read</div><p>Pune is becoming a credible alternative to Chennai and Noida for EMS capacity, with state-level MoU support shortening permitting timelines.</p></div>
+<div class="src">Dec 2026, <a href="https://investors.jabil.com/news/news-details/2026/Jabil-Expands-Manufacturing-Capacity-in-India/default.aspx">Jabil Investor Relations</a></div>
+</article><article class="story">
+<div class="card-header"><span class="btag b-tata">Tata</span><h3>Tata Electronics to double Hosur iPhone casing unit</h3></div>
+<p>Tata Electronics plans to double the size and capacity of its Hosur iPhone-casing unit, targeting an employee count of 25,000–28,000 within 12–18 months. The expansion deepens Tata's role in Apple's Indian mechanical supply chain.</p>
+<p>Tata became India's first Indian-owned iPhone assembler by acquiring Wistron's Karnataka plant in 2024 and taking a 60% stake in Pegatron's India unit in January 2025, giving it three assembly locations.</p>
+<div class="impact"><div class="impact-label">Strategic Read</div><p>Casing capacity at Hosur is the gating factor for Indian iPhone assembly ramp; doubling it removes a bottleneck for the 2027 model cycle.</p></div>
+<div class="src">Dec 2026, <a href="https://www.manufacturingtodayindia.com/tata-electronics-set-for-2x-expansion-of-hosur-iphone-casing-unit-eyes-employment-surge">Manufacturing Today India</a></div>
+</article><article class="story">
+<div class="card-header"><span class="btag b-foxconn">Foxconn</span><h3>Foxconn's $1.5bn Oragadam display module plant takes shape</h3></div>
+<p>Foxconn is investing $1.5bn to build a display module plant near Chennai at Oragadam, one of its largest greenfield projects in India. The plant is expected to create around 14,000 jobs and will supply components for Apple's iPhone while also serving Pegatron and Tata Electronics.</p>
+<p>The site sits close to Foxconn's existing smartphone assembly plant, allowing streamlined operations and faster production cycles.</p>
+<div class="impact"><div class="impact-label">Sourcing Implication</div><p>Local display module assembly at Oragadam would shorten the import chain for Indian handset assembly and reduce exposure to display shipments from China and Korea.</p></div>
+<div class="src">Dec 2026, <a href="https://feature.asia/feature/feature-asia-foxconn-india-investment">Feature Asia</a></div>
+</article><article class="story">
+<div class="card-header"><span class="btag b-haier">Haier</span><h3>Haier lines up ₹3,500 crore for a third Indian plant</h3></div>
+<p>Haier Appliances India is preparing a ₹3,500 crore investment to set up its third manufacturing facility in either southern or western India, with final plans expected to be announced next year. The company targets ₹14,500 crore in revenue for 2026, funded through internal accruals.</p>
+<p>A new air conditioner plant in Noida is expected to be operational by December 2026, and the first phase of the new facility is expected to be operational by 2029, focused on kitchen appliances and premium products.</p>
+<div class="impact"><div class="impact-label">Brand Watch</div><p>Haier is building Indian capacity ahead of demand in AC and premium kitchen — component suppliers should track the Noida AC line's December start.</p></div>
+<div class="src">Dec 2026, <a href="https://www.newsonprojects.com/news/haier-india-plans-3500-crore-investment-eyes-third-manufacturing-facility">News On Project</a></div>
+</article><article class="story">
+<div class="card-header"><span class="btag b-syrma">Syrma SGS</span><h3>Syrma SGS begins construction of India PCB plant</h3></div>
+<p>Syrma SGS has begun building its India PCB plant, adding domestic board fabrication capacity to its EMS portfolio. The move comes as Indian electronics manufacturers push into AI data centre infrastructure and deeper backward integration.</p>
+<p>The plant supports India's broader effort to reduce reliance on imported printed circuit boards for domestically assembled electronics.</p>
+<div class="impact"><div class="impact-label">Strategic Read</div><p>Domestic PCB fabrication is the missing link in India's EMS stack; Syrma's build is an early test of whether Indian board costs can compete with Thai and Vietnamese supply.</p></div>
+<div class="src">Dec 2026, <a href="https://digital.pcea.net/issues/december-2026/atw-news">PCEA</a></div>
+</article></div></section>
+<section class="desk desk-index"><header class="desk-head"><h2>Source index</h2></header><div class="desk-table"><table class="itable">
+<thead><tr><th>No.</th><th>Market</th><th>Story topic</th><th>Source media</th><th>Date</th></tr></thead>
+<tbody>
+<tr class="r-global"><td>1</td><td>Vietnam / ASEAN</td><td>LG open to Thailand and Indonesia frameworks</td><td>Newskalinova</td><td>Dec 2026</td></tr>
+<tr class="r-global"><td>2</td><td>Thailand</td><td>Chinese appliance majors build Thai iron triangle</td><td>China (Ningbo) Intl Home Appliances Expo</td><td>Dec 2026</td></tr>
+<tr class="r-supply"><td>3</td><td>Vietnam</td><td>Meiko $450m Hoa Binh PCB expansion</td><td>MPBxChange</td><td>Dec 2026</td></tr>
+<tr class="r-supply"><td>4</td><td>Thailand</td><td>Kinwong Prachinburi A2 building completion</td><td>Kinwong</td><td>Dec 2026</td></tr>
+<tr class="r-supply"><td>5</td><td>Thailand</td><td>Doosan KRW 180bn CCL plant at Araya</td><td>The Elec</td><td>Dec 2026</td></tr>
+<tr class="r-supply"><td>6</td><td>Vietnam</td><td>Shanjin polarizer expansion</td><td>Display Daily</td><td>Dec 2026</td></tr>
+<tr class="r-supply"><td>7</td><td>Malaysia</td><td>EVE Energy phase two completion</td><td>Yahoo Finance</td><td>Dec 2026</td></tr>
+<tr class="r-supply"><td>8</td><td>Malaysia</td><td>Samsung SDI Seremban AI server cells</td><td>East Asia Brief</td><td>Dec 2026</td></tr>
+<tr class="r-supply"><td>9</td><td>Malaysia</td><td>Taiyo Yuden Sarawak MLCC plant</td><td>SemiMedia</td><td>Dec 2026</td></tr>
+<tr class="r-policy"><td>10</td><td>Vietnam</td><td>Samsung $3bn Thai Nguyen approval</td><td>The Korea Herald</td><td>Dec 2026</td></tr>
+<tr class="r-policy"><td>11</td><td>India</td><td>EPACK Durable ₹1,084 crore AP approval</td><td>Machine Maker / LinkedIn</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>12</td><td>Malaysia</td><td>Inari Clark Field expansion</td><td>The Edge Malaysia</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>13</td><td>Indonesia</td><td>Pegatron Batam smart factory</td><td>Mobile World Live</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>14</td><td>Indonesia</td><td>Daikin Cikarang AC plant</td><td>Nikkei Asia</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>15</td><td>Thailand</td><td>Haier Chonburi AC plant opening</td><td>Money &amp; Banking Magazine</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>16</td><td>Thailand</td><td>Hisense Chonburi groundbreaking</td><td>Tiger Brokers</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>17</td><td>Thailand</td><td>TCL refrigerator trial production</td><td>Remio</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>18</td><td>Vietnam</td><td>LG $7.2bn Vietnam expansion</td><td>Newskalinova</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>19</td><td>Vietnam</td><td>Panasonic appliance shift from Thailand</td><td>Hanoi Times</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>20</td><td>Vietnam</td><td>Luxshare Quang Chau expansion</td><td>Vietnam Investment Review</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>21</td><td>Vietnam</td><td>Foxconn $80m northern Vietnam line</td><td>VietnamNet</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>22</td><td>India</td><td>LG Sri City production start</td><td>Fortune India</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>23</td><td>India</td><td>Jabil Pune factory opening</td><td>Jabil Investor Relations</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>24</td><td>India</td><td>Tata Hosur casing unit doubling</td><td>Manufacturing Today India</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>25</td><td>India</td><td>Foxconn Oragadam display module plant</td><td>Feature Asia</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>26</td><td>India</td><td>Haier third India plant plan</td><td>News On Project</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>27</td><td>India</td><td>Syrma SGS PCB plant construction</td><td>PCEA</td><td>Dec 2026</td></tr>
+</tbody>
+</table></div></section>
+</main>
+<footer class="colophon">
+  <p><strong>SEA & India Manufacturing Watch</strong>. Prepared by SIPC for internal sourcing use. Compiled from public news, company and government sources.</p>
+  <p>Each story gives its publication date and a link to the original source. Only events inside the coverage week are included.</p>
+</footer>
+</div>
+</body>
+</html>
