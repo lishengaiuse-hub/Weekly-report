@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEA & India Manufacturing Watch | Week 51, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #ffffff; --surround: #e9eaec; --ink: #121212; --text: #2b2b2b; --muted: #6a6a6a;
+  --rule: #d9d9d9; --alert: #b1251b; --accent: #1e5568; --accent-soft: #eef4f6;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--surround); }
+body { margin: 0; color: var(--text); font: 17px/1.62 var(--serif); -webkit-text-size-adjust: 100%; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #b9b9b9; text-underline-offset: 2px; }
+a:hover { text-decoration-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.page { max-width: 1180px; margin: 32px auto; background: var(--paper); padding: 0 64px 56px; }
+
+/* nameplate and dateline */
+.nameplate { text-align: center; padding: 40px 0 18px; }
+.nameplate h1 { font: 800 62px/1 var(--serif); letter-spacing: -0.02em; margin: 0; color: var(--ink); }
+.nameplate .scope { font: 400 15px/1.5 var(--sans); color: var(--muted); margin: 14px auto 0; max-width: 72ch; }
+.dateline { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+             border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 8px 0;
+             font: 500 13px/1.4 var(--sans); color: var(--ink); }
+.dateline .cov { color: var(--accent); font-weight: 700; }
+
+/* top stories strip */
+.topstories { padding: 18px 0 22px; border-bottom: 1px solid var(--ink); }
+.topstories-label { font: 700 13px/1 var(--sans); color: var(--accent); margin: 0 0 14px; }
+.topstories ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.topstories li { padding: 0 20px; border-left: 1px solid var(--rule); font: 600 17.5px/1.3 var(--serif); color: var(--ink); }
+.topstories li:first-child { padding-left: 0; border-left: 0; }
+.editors-note { font: italic 15px/1.55 var(--serif); color: var(--muted); margin: 14px 0 0; max-width: 80ch; }
+
+/* section fronts */
+.desk { margin-top: 54px; }
+.desk-head { border-top: 3px solid var(--accent); padding-top: 0; margin-bottom: 4px;
+              display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.desk-head h2 { font: 700 15px/1 var(--sans); color: #fff; background: var(--accent); margin: 0;
+                 padding: 9px 14px 8px; }
+.desk-dek { font: 400 13.5px/1.4 var(--sans); color: var(--muted); margin: 0; }
+.desk-sub { font: 700 21px/1.25 var(--serif); color: var(--ink); margin: 30px 0 0; padding-bottom: 8px;
+             border-bottom: 1px solid var(--ink); }
+
+/* story grid: two columns, vertical rule, lead spans both */
+.desk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.story { padding: 22px 30px 24px 0; border-top: 1px solid var(--rule); }
+.desk-grid > .story:nth-child(even of :not(.lead)) { padding: 22px 0 24px 30px; border-left: 1px solid var(--rule); }
+.story.lead { grid-column: 1 / -1; padding: 24px 0 28px; display: grid;
+               grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); column-gap: 36px; }
+.story.lead > * { grid-column: 1 / -1; }
+.story.solo { grid-column: 1 / -1; padding: 22px 0 24px !important; border-left: 0 !important; display: grid;
+               grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); column-gap: 36px; }
+.story.solo > * { grid-column: 1; }
+.story.solo:not(:has(.impact, .s-impact, .p-alert)) { display: block; }
+.story.solo:not(:has(.impact, .s-impact, .p-alert)) > p { columns: 2; column-gap: 40px; column-rule: 1px solid var(--rule); max-width: none; }
+.story.solo > .card-header, .story.solo > .btag { grid-column: 1 / -1; }
+.story.solo > .impact, .story.solo > .s-impact, .story.solo > .p-alert { grid-column: 2; grid-row: 2 / span 4;
+               align-self: start; margin-top: 4px; }
+.story.lead h3 { font-size: 38px; line-height: 1.1; letter-spacing: -0.015em; max-width: 24ch; margin-bottom: 14px; }
+.story.lead > p { grid-column: 1; font-size: 18px; }
+.story.lead > .impact { grid-column: 2; grid-row: 3 / span 3; align-self: start; margin-top: 0; }
+.story.lead > .src { grid-column: 1; }
+.card-header { display: block; }
+.btag { display: block; background: none !important; color: var(--accent) !important; padding: 0;
+         border-radius: 0; font: 700 13px/1.2 var(--sans); margin: 0 0 9px; text-transform: none; letter-spacing: 0; }
+.story.lead .btag::after { content: "  |  Lead story"; color: var(--muted); font-weight: 500; white-space: pre; }
+.story h3, .story h4 { font: 700 24px/1.2 var(--serif); color: var(--ink); margin: 0 0 10px; letter-spacing: -0.005em;
+                       text-wrap: balance; }
+.story p { margin: 0 0 12px; }
+.s-meta, .g-link { font: 600 12.5px/1.45 var(--sans); color: var(--accent); margin: 0 0 9px; }
+.p-status { font: 600 12.5px/1.45 var(--sans); color: var(--muted); margin: 0 0 9px; }
+
+/* analysis box */
+.impact, .s-impact { margin: 14px 0 12px; padding: 13px 16px; background: var(--accent-soft); border: 0;
+                      border-top: 2px solid var(--accent); }
+.impact-label { display: block; font: 700 12.5px/1.2 var(--sans); color: var(--accent); margin: 0 0 5px;
+                 text-transform: none; letter-spacing: 0; }
+.impact p, .s-impact p { font: italic 400 16px/1.55 var(--serif); margin: 0; color: var(--ink); }
+.p-alert { margin: 12px 0; padding: 10px 14px; background: #fbefee; color: var(--alert); border-top: 2px solid var(--alert);
+            font: 500 14px/1.5 var(--sans); }
+
+/* credit lines */
+.src, .g-src, .s-src, .supplier-basis { font: 400 12.5px/1.5 var(--sans); color: var(--muted); margin: 8px 0 0; }
+.no-news { font: italic 16px/1.5 var(--serif); color: var(--muted); margin: 16px 0 0; }
+
+/* long-form features (CE deep dive): full width, bullet facts in two columns */
+.desk-features .story { padding: 26px 0 28px; border-left: 0; }
+.story.feature h4 { font-size: 29px; line-height: 1.15; max-width: 32ch; margin-bottom: 12px; }
+.story.feature > p { max-width: 76ch; }
+.story.feature ul { columns: 2; column-gap: 40px; column-rule: 1px solid var(--rule); margin: 8px 0 14px; padding-left: 18px; }
+.story.feature li { margin: 0 0 9px; break-inside: avoid; }
+.supplier-box { margin: 18px 0 12px; padding: 16px 20px; background: #f6f6f6; border-left: 4px solid var(--accent); }
+.supplier-label { font: 700 13px/1.2 var(--sans); color: var(--accent); margin: 0 0 8px; text-transform: none; letter-spacing: 0; }
+.supplier-box p { font: 400 15.5px/1.6 var(--serif); margin: 0 0 8px; }
+
+/* tables */
+.desk-table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font: 400 14px/1.45 var(--sans); }
+th { text-align: left; font-weight: 700; color: var(--ink); background: none !important; border-bottom: 2px solid var(--ink);
+      padding: 8px 14px 8px 0; text-transform: none; letter-spacing: 0; font-size: 13px; }
+td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; background: none !important; color: var(--text); }
+.desk-index table { font-size: 12.5px; }
+
+/* colophon */
+.colophon { margin-top: 56px; border-top: 4px solid var(--ink); padding-top: 12px; display: flex; gap: 32px;
+             justify-content: space-between; flex-wrap: wrap; font: 400 12.5px/1.55 var(--sans); color: var(--muted); }
+.colophon p { margin: 0; max-width: 62ch; }
+
+@media (max-width: 880px) {
+  .page { margin: 0; padding: 0 20px 36px; }
+  .nameplate h1 { font-size: 40px; }
+  .topstories ol { grid-template-columns: 1fr 1fr; row-gap: 16px; }
+  .topstories li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .desk-grid { display: block; }
+  .story, .desk-grid > .story:nth-child(even of :not(.lead)) { padding: 20px 0; border-left: 0; }
+  .story.lead, .story.solo { display: block; }
+  .story.lead h3 { font-size: 29px; }
+  .story.feature ul { columns: 1; }
+}
+@media (max-width: 520px) {
+  .topstories ol { grid-template-columns: 1fr; }
+  .topstories li { padding-left: 0; border-left: 0; }
+}
+@media print {
+  html, body { background: #fff; }
+  .page { margin: 0; max-width: none; padding: 0; }
+  .story { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="nameplate">
+  <h1>SEA & India Manufacturing Watch</h1>
+  <p class="scope">Factory investment, supply chain, OEM/EMS and policy in Singapore, Malaysia, Indonesia, Thailand, Vietnam and India</p>
+</header>
+<div class="dateline">
+  <span>Week 51, 2026</span>
+  <span class="cov">Coverage: 8 Dec – 14 Dec 2026</span>
+  <span>Monday, 14 December 2026</span>
+</div>
+<main>
+<section class="topstories"><h2 class="topstories-label">Top stories</h2><ol><li>Doosan breaks ground on 180 billion-won CCL plant in Samut Prakan, Thailand, for AI server boards.</li><li>CATL inaugurates first Southeast Asian battery plant in West Java, Indonesia: 6.9 GWh, USD 670 million.</li><li>LG Innotek's USD 1 billion Vietnam camera module plant to run from Q3 2027, local hiring.</li><li>Jabil opens second Vietnam plant in Dong Nai, 25,000 sqm, about 2,000 jobs.</li></ol></section>
+<section class="desk"><header class="desk-head"><h2>Global industry shifts</h2></header><div class="desk-grid"><article class="story solo">
+<h4>LG Energy Solution restarts 13 of 15 battery plants after cyberattack</h4>
+<p>LG Energy Solution had restarted production at 13 of its 15 battery plants by 8 December following a 6 December cyberattack, with three additional facilities restarting overnight. Only two plants, in China and Indonesia, remained pending safety checks.</p>
+<div class="g-link">Downstream SEA impact: the Karawang, Indonesia facility was scheduled to restart, but the company spokesperson could not confirm the timing, leaving regional cell supply exposed.</div>
+<div class="g-src">8 Dec 2026, <a href="https://news.sbs.co.kr/english/article.do?news_id=N1008882125">SBS News</a></div>
+</article></div></section>
+<section class="desk"><header class="desk-head"><h2>Core component supply chain update</h2></header><div class="desk-grid"><article class="story">
+<h4>Doosan begins construction of 180 billion-won CCL plant in Thailand</h4>
+<p>Doosan Corp. has begun construction of a copper clad laminate plant in Araya Industrial Park, Samut Prakan, worth 180 billion won (USD 136 million), part of a 970 billion-won global CCL investment plan. Trial production is scheduled for Q1 2028 and commercial operations for Q2 2028.</p>
+<div class="s-meta">Samut Prakan, Thailand, Under construction</div>
+<div class="s-impact"><p>Doosan's first Southeast Asian production base is positioned to serve Taiwanese PCB makers relocating capacity to Thailand and AI data centre demand, shortening CCL lead times for Thai board plants.</p></div>
+<div class="s-src">11 Dec 2026, <a href="https://en.yna.co.kr/view/AEN20261211007100320">Yonhap News Agency</a></div>
+</article><article class="story">
+<h4>LG Innotek USD 1 billion Vietnam camera module plant to operate from Q3 2027</h4>
+<p>LG Innotek's new USD 1 billion camera module facility in Vietnam is scheduled to begin operations in Q3 2027, with all staff to be recruited locally. The company has already invested over USD 2 billion in its existing camera module complex in Hai Phong.</p>
+<div class="s-meta">Hai Phong, Vietnam, Announced, operations Q3 2027</div>
+<div class="s-impact"><p>Adds a third Vietnam camera module site and deepens Hai Phong as the region's camera module cluster; local-only hiring signals a shift of engineering and quality roles, not just assembly, into Vietnam.</p></div>
+<div class="s-src">11 Dec 2026, <a href="https://technode.global/2026/12/11/lg-innoteks-1b-vietnam-factory-to-operate-from-q3-2027-recruit-all-staff-locally">TNGlobal</a></div>
+</article><article class="story">
+<h4>CATL inaugurates first Southeast Asian battery plant in West Java</h4>
+<p>CATL's first Southeast Asian battery plant was inaugurated in West Java, Indonesia, on 9 December with an initial investment of USD 670 million and 6.9 GWh of annual capacity, expanding to 15 GWh from 2027. Two new battery materials projects worth USD 2.34 billion combined are expected to follow.</p>
+<div class="s-meta">West Java, Indonesia, Inaugurated, production started</div>
+<div class="s-impact"><p>Establishes a domestic cell base for Indonesia's EV programme and gives regional pack assemblers a non-China cell source; materials projects would pull upstream supply into the same corridor.</p></div>
+<div class="s-src">9 Dec 2026, <a href="https://fuelcellsworks.com/2026/12/09/battery/indonesia-inaugurates-catl-backed-670-million-battery-plant-with-6-9gwh-capacity-targets-15gwh-expansion">FuelCellsWorks</a></div>
+</article></div></section>
+<section class="desk"><header class="desk-head"><h2>Malaysia</h2><p class="desk-dek">Manufacturing, OEM/EMS, Market data</p></header><div class="desk-grid"><article class="story solo">
+<div class="card-header"><span class="btag b-inari">Inari</span><h3>Inari Amertron set to join expanded FTSE Bursa Malaysia KLCI on 21 December</h3></div>
+<p>Inari Amertron Berhad is set to join the expanded FTSE Bursa Malaysia KLCI on 21 December 2026. The group operates 11 plants across Malaysia, the Philippines and China, covering outsourced assembly, test and electronics manufacturing services.</p>
+<p>The index inclusion broadens the shareholder base of one of Malaysia's largest listed EMS and packaging players, which supplies RF and optoelectronics modules from its Malaysian sites.</p>
+<div class="impact"><div class="impact-label">Market Signal</div><p>Higher index weighting typically improves liquidity and lowers the cost of capital for capacity expansion at Penang-based plants, a useful read for suppliers quoting new programmes.</p></div>
+<div class="src">Dec 2026, <a href="https://www.ad-hoc-news.de/boerse/news/nebenwerte/inari-stock-set-to-join-expanded-ftse-bursa-malaysia-klci/70620031">ad-hoc-news.de</a></div>
+</article></div></section>
+<section class="desk"><header class="desk-head"><h2>Thailand</h2><p class="desk-dek">Manufacturing, Supply chain</p></header><div class="desk-grid"><article class="story solo">
+<div class="card-header"><span class="btag b-policy">Policy</span><h3>Thailand approves Sunwoda's USD 1 billion EV battery cell investment</h3></div>
+<p>Thailand's Commission on the National Competitiveness Enhancement for Targeted Industries has approved a USD 1 billion investment by Sunwoda Automotive Energy Technology (Thailand) to establish battery cell manufacturing facilities. The project is Sunwoda's first EV-related battery cell factory in ASEAN and is expected to create more than 1,000 jobs.</p>
+<p>The approval strengthens Thailand's EV supply chain, which until now has been weighted toward pack assembly rather than cell production.</p>
+<div class="impact"><div class="impact-label">Sourcing Implication</div><p>Local cell capacity reduces the need to import cells for Thai-assembled packs, but qualification timelines mean suppliers should not assume domestic cells before the plant reaches stable output.</p></div>
+<div class="src">Dec 2026, <a href="https://batteryindustry.net/thailand-approves-large-investment-by-battery-firm-sunwoda">BatteryIndustry.net</a></div>
+</article></div></section>
+<section class="desk"><header class="desk-head"><h2>Vietnam</h2><p class="desk-dek">Manufacturing & supply chain, OEM/EMS</p></header><div class="desk-grid"><article class="story lead">
+<div class="card-header"><span class="btag b-jabil">Jabil</span><h3>Jabil opens second Vietnam manufacturing facility in Dong Nai</h3></div>
+<p>Jabil has opened its second manufacturing facility in Vietnam, a 25,000-square-metre site in Dong Nai province expected to create around 2,000 jobs. The plant expands the company's production capabilities in the region.</p>
+<p>Dong Nai sits adjacent to Ho Chi Minh City and complements Jabil's northern Vietnam footprint, giving the EMS provider capacity in both the north and south of the country.</p>
+<div class="impact"><div class="impact-label">Sourcing Implication</div><p>Southern Vietnam capacity shortens logistics for customers shipping through Cat Lai and Cai Mep; suppliers should confirm which Jabil site holds their programme before quoting lead times.</p></div>
+<div class="src">Dec 2026, <a href="https://en.vietstock.vn/2026/12/jabil-opens-second-manufacturing-facility-in-viet-nam-974-648240.htm">Vietstock</a></div>
+</article></div></section>
+<section class="desk"><header class="desk-head"><h2>India</h2><p class="desk-dek">Manufacturing, PLI & policy, Supply chain, OEM/EMS</p></header><div class="desk-grid"><article class="story lead">
+<div class="card-header"><span class="btag b-foxconn">Foxconn</span><h3>Tamil Nadu cabinet approves Foxconn's Rs 13,180 crore display module assembly unit</h3></div>
+<p>The Tamil Nadu government has approved a Rs 13,180 crore (USD 1.6 billion) investment from Foxconn subsidiary Yuzhan Technology (India) to build a smartphone display module assembly facility near Chennai. The project is expected to create around 14,000 jobs and would be India's first smartphone display module plant.</p>
+<p>The facility at the ESR Oragadam Industrial &amp; Logistics Park is intended primarily to serve Apple's production needs, and would allow Pegatron and Tata Electronics to source display modules locally rather than importing them.</p>
+<div class="impact"><div class="impact-label">Strategic Read</div><p>Local display module assembly closes the largest remaining import gap in India's iPhone bill of materials; module and cover-glass suppliers should expect pressure to localise alongside it.</p></div>
+<div class="src">Dec 2026, <a href="https://ackodrive.com/news/i-phone-maker-foxconn-s-display-module-plant-to-come-up-in-tamil-nadu">Ackodrive</a></div>
+</article><article class="story">
+<div class="card-header"><span class="btag b-samsung">Samsung</span><h3>Samsung to invest Rs 1,000 crore expanding Sriperumbudur plant near Chennai</h3></div>
+<p>Samsung plans to invest Rs 1,000 crore to expand operations at its Sriperumbudur facility in Tamil Nadu, which manufactures refrigerators, washing machines and televisions. The expansion is expected to generate around 100 new jobs.</p>
+<p>The investment follows a broader shift of air-conditioner and appliance production capacity from north India to the south, driven by PLI incentives and rising southern demand.</p>
+<div class="impact"><div class="impact-label">Market Signal</div><p>Appliance capacity is migrating south; component and compressor suppliers serving Samsung should plan warehousing around the Chennai cluster rather than the NCR.</p></div>
+<div class="src">Dec 2026, <a href="https://sammyguru.com/samsung-plans-expansion-in-indias-tn-facility-to-invest-inr-1000-crore">SammyGuru</a></div>
+</article><article class="story">
+<div class="card-header"><span class="btag b-ems">LG</span><h3>LG Electronics breaks ground on Rs 5,000 crore Sri City appliance plant</h3></div>
+<p>LG Electronics has begun construction on its Rs 5,000 crore (about USD 600 million) home appliance plant in Sri City, Andhra Pradesh, its third manufacturing facility in India. The site will produce refrigerators, air conditioners, washing machines, televisions, compressors and heat exchangers, and is targeted to start production by December 2026.</p>
+<p>The plant aims to nearly double LG's current Indian manufacturing capacity of 14.5 million units, with compressor manufacturing and automotive electronics also planned at the site.</p>
+<div class="impact"><div class="impact-label">Strategic Read</div><p>In-house compressor and heat exchanger production at Sri City reduces LG's import dependence and puts pricing pressure on merchant component suppliers in the Indian AC value chain.</p></div>
+<div class="src">Dec 2026, <a href="https://www.koreajoongangdaily.com/business/lg-begins-construction-on-600m-plant-in-southeastern-india/12426609">Korea JoongAng Daily</a></div>
+</article><article class="story">
+<div class="card-header"><span class="btag b-dixon">Dixon</span><h3>Dixon Technologies expands Noida smartphone and display capacity</h3></div>
+<p>Dixon Technologies is expanding smartphone manufacturing in Noida, with plans to produce 30 million smartphones across three plants plus an additional 860,000 sq ft factory expected to be operational within 2.5 years. A new Noida facility is also set to produce 60 million mobile phone display units annually.</p>
+<p>The display module facility is backed by an INR 11 billion (USD 118.74 million) investment in the Noida-Greater Noida region, part of Dixon's push into display module manufacturing.</p>
+<div class="impact"><div class="impact-label">Sourcing Implication</div><p>Domestic display module capacity at Dixon plus Foxconn's Tamil Nadu project gives Indian assemblers two local module sources, weakening the case for imported modules on mid-tier programmes.</p></div>
+<div class="src">Dec 2026, <a href="https://www.manufacturingtodayindia.com/dixon-technologies-expanding-smartphone-manufacturing-capacity">Manufacturing Today India</a></div>
+</article></div></section>
+<section class="desk desk-index"><header class="desk-head"><h2>Source index</h2></header><div class="desk-table"><table class="itable">
+<thead><tr><th>No.</th><th>Market</th><th>Story topic</th><th>Source media</th><th>Date</th></tr></thead>
+<tbody>
+<tr class="r-global"><td>1</td><td>Indonesia</td><td>LG Energy Solution restarts 13 of 15 battery plants after cyberattack</td><td>SBS News</td><td>8 Dec 2026</td></tr>
+<tr class="r-supply"><td>2</td><td>Thailand</td><td>Doosan begins construction of 180 billion-won CCL plant in Samut Prakan</td><td>Yonhap News Agency</td><td>11 Dec 2026</td></tr>
+<tr class="r-supply"><td>3</td><td>Vietnam</td><td>LG Innotek USD 1 billion camera module plant to operate from Q3 2027</td><td>TNGlobal</td><td>11 Dec 2026</td></tr>
+<tr class="r-supply"><td>4</td><td>Indonesia</td><td>CATL inaugurates first Southeast Asian battery plant in West Java</td><td>FuelCellsWorks</td><td>9 Dec 2026</td></tr>
+<tr class="r-new"><td>5</td><td>Malaysia</td><td>Inari Amertron set to join expanded FTSE Bursa Malaysia KLCI</td><td>ad-hoc-news.de</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>6</td><td>Thailand</td><td>Thailand approves Sunwoda's USD 1 billion EV battery cell investment</td><td>BatteryIndustry.net</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>7</td><td>Vietnam</td><td>Jabil opens second Vietnam manufacturing facility in Dong Nai</td><td>Vietstock</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>8</td><td>India</td><td>Tamil Nadu cabinet approves Foxconn's Rs 13,180 crore display module unit</td><td>Ackodrive</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>9</td><td>India</td><td>Samsung to invest Rs 1,000 crore expanding Sriperumbudur plant</td><td>SammyGuru</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>10</td><td>India</td><td>LG Electronics breaks ground on Rs 5,000 crore Sri City appliance plant</td><td>Korea JoongAng Daily</td><td>Dec 2026</td></tr>
+<tr class="r-new"><td>11</td><td>India</td><td>Dixon Technologies expands Noida smartphone and display capacity</td><td>Manufacturing Today India</td><td>Dec 2026</td></tr>
+</tbody>
+</table></div></section>
+</main>
+<footer class="colophon">
+  <p><strong>SEA & India Manufacturing Watch</strong>. Prepared by SIPC for internal sourcing use. Compiled from public news, company and government sources.</p>
+  <p>Each story gives its publication date and a link to the original source. Only events inside the coverage week are included.</p>
+</footer>
+</div>
+</body>
+</html>
