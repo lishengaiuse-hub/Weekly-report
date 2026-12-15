@@ -16,8 +16,8 @@ Usage
 -----
   python generate_newsletter.py                      # normal run
   python generate_newsletter.py --dry-run            # search only, skip LLM
-  python generate_newsletter.py --save-search f.txt  # persist search results
-  python generate_newsletter.py --search-cache f.txt # re-use saved results
+  python generate_newsletter.py --save-search f.json  # persist search results
+  python generate_newsletter.py --search-cache f.json # re-use saved results
 """
 
 import argparse
@@ -38,6 +38,7 @@ from pathlib import Path
 try:
     import requests
     from dotenv import load_dotenv
+    import date_filter     # publication date checks (needs beautifulsoup4)
     import report_layout   # shared newspaper-style page layout (needs beautifulsoup4)
 except ImportError as e:
     print(f"\n[ERROR] Missing package: {e}")
@@ -118,35 +119,30 @@ def make_output_path(end: datetime) -> Path:
 # WEB SEARCH  —  Tavily API
 # ══════════════════════════════════════════════════════════════════════════════
 
-def _parse_published_date(raw: str) -> datetime | None:
-    """Best-effort parse of Tavily published_date strings."""
-    if not raw or raw == "n/d":
-        return None
-    for pattern in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M:%SZ",
-                    "%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%d", "%d %b %Y",
-                    "%B %d, %Y", "%b %d, %Y"):
-        try:
-            dt = datetime.strptime(raw.strip()[:19] if "T" in raw else raw.strip(), pattern)
-            return dt
-        except ValueError:
-            continue
-    return None
+# Social posts are not a citable source and crowd out articles in a one-week window.
+EXCLUDE_DOMAINS = ["facebook.com", "instagram.com", "x.com", "twitter.com", "youtube.com",
+                   "linkedin.com", "tiktok.com", "reddit.com", "threads.net"]
 
 
-def tavily_search(query: str, days_back: int = 7) -> str:
-    """Run one Tavily search; returns a formatted text block.
+def tavily_search(query: str, start: datetime, end: datetime) -> list[dict] | None:
+    """Run one Tavily search limited to the coverage week. Returns None if the search failed.
 
-    Results with a published_date older than ``days_back`` are discarded
-    so that the newsletter only contains news from the past week.
+    Tavily ignores the old "days" setting and leaves dates out unless asked. Both the window
+    and filter_by_published_date are needed: without the latter, undated pages come through.
+    Its AI answer is not requested, because that text has no date and no source.
     """
     payload = {
         "api_key": TAVILY_API_KEY,
         "query": query,
         "search_depth": "advanced",
         "max_results": SEARCH_N,
-        "include_answer": True,
+        "include_answer": False,
         "include_raw_content": False,
-        "days": days_back,
+        "start_date": start.strftime("%Y-%m-%d"),
+        "end_date": (end + timedelta(days=1)).strftime("%Y-%m-%d"),   # "before" this date
+        "include_published_date": True,
+        "filter_by_published_date": True,
+        "exclude_domains": EXCLUDE_DOMAINS,
     }
     try:
         r = requests.post("https://api.tavily.com/search", json=payload, timeout=30)
@@ -154,29 +150,13 @@ def tavily_search(query: str, days_back: int = 7) -> str:
         data = r.json()
     except Exception as exc:
         log.warning(f"    ⚠ Search failed: {exc}")
-        return f"[Search unavailable for: {query}]"
+        return None
 
-    cutoff = datetime.now() - timedelta(days=days_back)
-
-    lines = []
-    if data.get("answer"):
-        lines.append(f"SUMMARY: {data['answer']}")
-    skipped = 0
-    for item in data.get("results", []):
-        pub_raw = item.get("published_date") or "n/d"
-        pub_dt  = _parse_published_date(pub_raw)
-        if pub_dt and pub_dt < cutoff:
-            skipped += 1
-            continue
-        title = item.get("title", "(no title)")
-        url   = item.get("url", "")
-        body  = item.get("content", "")[:200]
-        lines.append(f"• [{pub_raw}] {title}\n  URL: {url}\n  {body}")
-
-    if skipped:
-        log.info(f"    ↳ filtered out {skipped} result(s) older than {days_back} days")
-
-    return "\n".join(lines) if lines else "[No results]"
+    return [{"title": item.get("title") or "(no title)",
+             "url": item.get("url") or "",
+             "published": item.get("published_date"),
+             "content": item.get("content") or ""}
+            for item in data.get("results", [])]
 
 
 def build_queries(start: datetime, end: datetime) -> list[dict]:
@@ -392,21 +372,30 @@ def build_queries(start: datetime, end: datetime) -> list[dict]:
     ]
 
 
-def run_all_searches(start: datetime, end: datetime) -> str:
+def run_all_searches(start: datetime, end: datetime) -> list[dict]:
     queries = build_queries(start, end)
-    blocks: list[str] = []
+    items: list[dict] = []
+    failed = 0
     log.info(f"Running {len(queries)} searches via Tavily...")
     for i, item in enumerate(queries, 1):
         log.info(f"  [{i:02d}/{len(queries)}] R{item['r']} · {item['label']}")
-        result = tavily_search(item["q"], days_back=7)
-        blocks.append(
-            f"══ ROUND {item['r']} · {item['label']} ══\n"
-            f"Query: {item['q']}\n\n{result}"
-        )
+        results = tavily_search(item["q"], start, end)
+        if results is None:
+            failed += 1
+        for res in results or []:
+            items.append({**res, "topic": item["label"]})
         time.sleep(0.35)
-    log.info("✓ All searches complete")
-    sep = "\n\n" + "─" * 70 + "\n\n"
-    return sep.join(blocks)
+    log.info(f"✓ All searches complete: {len(items)} results, {failed} failed search(es)")
+    return items
+
+
+def format_results(items: list[dict]) -> str:
+    """Text block for the LLM. Every entry starts with its verified publication date."""
+    return "\n".join(
+        f"• [{fmt(it['date'], '%d %b %Y')}] {it['title']}\n  URL: {it['url']}\n"
+        f"  {' '.join(it['content'].split())[:200]}"
+        for it in items
+    )
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -438,8 +427,8 @@ IMPORTANT — DATE FILTERING (strictly enforce):
 3. Check dates, years, and temporal language in each article. If the key facts
    (product launch, policy effective date, factory opening, deal signing) happened
    before {start_date}, discard it.
-4. If an article has no date at all, include it only if the content clearly
-   describes events from this specific week.
+4. Every search result starts with its verified publication date in square
+   brackets. Copy that date. Never write a date that is not given there.
 
 COVERAGE : {start_date} – {end_date}
 COMPILED  : {end_date}
@@ -474,7 +463,7 @@ Sub-sections where newsworthy: PCB/FPC · Display · Camera · Battery ·
 Passive · Cables · LED · Compressors/Motors · Touch/Glass · Steel
 
 ── 5. POLICY FOCUS (.policy-wrap, gold bg) ──────────────────
-Each country with news: .p-card > h4 + <p>+ + .p-status + optional .p-alert
+Each country with news: .p-card > h4 + <p>+ + .p-status + optional .p-alert + .src (SPECIFIC date · <a href="URL">media name</a>)
 End with .ptable: Market | Policy | CE Impact | Effective Date
 
 ── 6–11. COUNTRY SECTIONS ───────────────────────────────────
@@ -523,7 +512,7 @@ NO-DUPLICATION RULE (strictly enforce):
   "Brand Watch" / "Compliance Alert"
 .src: SPECIFIC date (e.g. "28 Sep 2026", NOT just "2026") · media name · <a href="REAL-URL-FROM-SEARCH">source name</a>
   ── The date MUST be the article's publication date from the search result, as specific as possible.
-  ── If only month/year is available, use that (e.g. "Sep 2026"). Never use just a year like "2026".
+  ── Copy the day, month and year from the square brackets. Never write only a month or a year.
   ── The URL MUST be copied exactly from the search results — never fabricate URLs.
 
 Brand tag classes (use exact names):
@@ -553,6 +542,9 @@ b-policy b-event b-supply b-data b-ems
 .itable: No. | Market (country name) | Story Topic | Source Media | Date
 Row classes: r-global r-supply r-policy r-new
 Every news item in the newsletter must have a row.
+
+EVERY story (.card, .g-card, .s-card, .p-card) MUST end with its source line and link.
+A story without a link to one of the search results above is deleted automatically.
 
 Output ONLY the HTML elements above. No markdown. No explanations.
 """
@@ -725,6 +717,10 @@ def generate_body_gemini(messages: list[dict]) -> str:
     return "".join(chunks)
 
 
+def is_complete(body: str) -> bool:
+    return "</table>" in body[body.find('class="itable"'):] if 'class="itable"' in body else False
+
+
 def generate_body(search_results: str, start: datetime, end: datetime) -> str:
     """
     Ask the LLM to produce HTML body content only.
@@ -759,7 +755,8 @@ def generate_body(search_results: str, start: datetime, end: datetime) -> str:
     log.info("─" * 60)
 
     # ── Truncation check & one continuation pass ──────────────────────────────
-    if not body.rstrip().endswith("</html>") and "</footer>" not in body:
+    # The source index comes last, so a draft with a closed index table is complete.
+    if not is_complete(body):
         log.warning("Output appears truncated — requesting continuation...")
         cont_messages = _build_messages(search_results) + [
             {"role": "assistant", "content": body},
@@ -837,9 +834,8 @@ row in the source index (.itable):
    (Global Industry Shifts, Supply Chain Update, Policy Focus) AND a country
    section, REMOVE the duplicate from the country section. Each story must
    appear only once.
-10. SOURCE DATES: If any .src line shows only a year (e.g. "Date: 2026"),
-    check the search result for a more specific date and update it.
-    If no specific date is available, use the month and year at minimum.
+10. SOURCE DATES: Leave the dates and links in the .src lines exactly as
+    they are. Never add, guess or change a date.
 
 Output ONLY the cleaned HTML body. No markdown fences. No explanations.
 
@@ -880,8 +876,10 @@ def validate_dates(body: str, start: datetime, end: datetime) -> str:
     if cleaned.endswith("```"):
         cleaned = cleaned[: cleaned.rfind("```")]
 
-    if len(cleaned) < len(body) * 0.5:
-        log.warning("Validation removed >50%% of content — keeping original to be safe")
+    # Removing most of the draft is fine. Only a missing or cut-off answer is rejected; the
+    # date check in date_filter.enforce() runs on whatever is returned here.
+    if "<a " not in cleaned or (is_complete(body) and not is_complete(cleaned)):
+        log.warning("Validation answer is empty or cut off — using the draft for the date check")
         return body
 
     return cleaned.strip()
@@ -1026,16 +1024,24 @@ def main() -> None:
     if args.search_cache:
         cache = Path(args.search_cache)
         log.info(f"\n[1/5] Loading search cache from {cache} ...")
-        search_results = cache.read_text(encoding="utf-8")
+        found = json.loads(cache.read_text(encoding="utf-8"))
     else:
         log.info("\n[1/5] Running web searches...")
-        search_results = run_all_searches(start, end)
-
-    log.info(f"✓ Search data: {len(search_results):,} chars")
+        found = run_all_searches(start, end)
 
     if args.save_search:
-        Path(args.save_search).write_text(search_results, encoding="utf-8")
+        Path(args.save_search).write_text(
+            json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
         log.info(f"✓ Search results saved → {args.save_search}")
+
+    log.info("Checking publication dates...")
+    verified, dropped = date_filter.verify_items(found, start.date(), end.date(), log=log)
+    log.info(f"✓ {len(verified)} articles dated {fmt(start)} – {fmt(end)}, {len(dropped)} dropped")
+    if not verified:
+        log.error("✗ No article with a confirmed date in the coverage week. Nothing generated or sent.")
+        sys.exit(1)
+    search_results = format_results(verified)
+    log.info(f"✓ Search data: {len(search_results):,} chars")
 
     if args.dry_run:
         log.info("\n--dry-run: skipping LLM generation. Done.")
@@ -1048,6 +1054,10 @@ def main() -> None:
     # ── Step 3/5: validate dates ─────────────────────────────────────────────
     log.info("\n[3/5] Validating news dates (removing stale events)...")
     body = validate_dates(body, start, end)
+    body, n_stories = date_filter.enforce(body, verified, log=log)
+    if not n_stories:
+        log.error("✗ No story left after the date check. Nothing saved or sent.")
+        sys.exit(1)
 
     # ── Step 4/5: assemble & save ────────────────────────────────────────────
     log.info("\n[4/5] Assembling HTML document and saving...")

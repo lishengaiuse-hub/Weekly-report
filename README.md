@@ -121,10 +121,24 @@ python generate_newsletter.py
 python generate_newsletter.py --dry-run
 
 # Save search results to a file (for reuse / debugging)
-python generate_newsletter.py --save-search search_cache.txt
+python generate_newsletter.py --save-search search_cache.json
 
 # Regenerate from saved results (skips Tavily — saves API calls)
-python generate_newsletter.py --search-cache search_cache.txt
+python generate_newsletter.py --search-cache search_cache.json
+```
+
+### How stories are dated
+
+Only articles published inside the coverage week (today and the six days before) are used. `date_filter.py` checks this in code, not with the LLM:
+
+1. Tavily is asked only for pages dated in the week.
+2. Each article is opened. Its own page or web address must show a publication date in the week, otherwise it is dropped. The log lists every dropped article and the reason.
+3. After the LLM has written the issue, any story that does not link to a checked article is removed, and the printed dates are replaced with the checked ones.
+
+If no article or story passes, nothing is saved or emailed and the run fails.
+
+```bash
+python -m unittest test_date_filter   # no network or API keys needed
 ```
 
 ---
